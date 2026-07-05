@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.1
+
+- Shorten `pubspec.yaml` description to meet pub.dev conventions (60–180 chars).
+
 ## 1.0.0
 
 - Initial release: pure-Dart/Flutter port of Zomato's `pulse-droid` MQTT library.

@@ -121,7 +121,8 @@ class MqttCommandHandler {
         if (dependencyResult is Failure) {
           final totalTime = command.getTimeSinceSubmissionMillis();
           final result = Failure(
-            error: Exception('Dependency failed: ${dependency.getDescription()}'),
+            error:
+                Exception('Dependency failed: ${dependency.getDescription()}'),
             totalTimeMillis: totalTime,
             attempt: 1,
             data: CommandResultData(commandId: dependency.id),

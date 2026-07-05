@@ -16,7 +16,8 @@ class PulseMqttException implements Exception {
 
   @override
   String toString() {
-    final base = 'PulseMqttException(reasonCode: $reasonCode, message: $message)';
+    final base =
+        'PulseMqttException(reasonCode: $reasonCode, message: $message)';
     return cause == null ? base : '$base, cause: $cause';
   }
 }
@@ -59,7 +60,8 @@ enum MqttExceptionCode {
   /// Falls back to [unknown] for anything that does not carry a recognized
   /// reason code.
   static MqttExceptionCode fromException(Object? exception) {
-    final reasonCode = exception is PulseMqttException ? exception.reasonCode : -1;
+    final reasonCode =
+        exception is PulseMqttException ? exception.reasonCode : -1;
     return MqttExceptionCode.values.firstWhere(
       (entry) => entry.code == reasonCode,
       orElse: () => MqttExceptionCode.unknown,

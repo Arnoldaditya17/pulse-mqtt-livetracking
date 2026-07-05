@@ -128,8 +128,8 @@ class DartMqttClientInternal {
                 ? e
                 : PulseMqttException(e.toString(), cause: e),
             totalTimeMillis: 0,
-            data:
-                CommandResultData(userContext: userContext, commandId: commandId),
+            data: CommandResultData(
+                userContext: userContext, commandId: commandId),
           ),
         );
       }
@@ -187,11 +187,13 @@ class DartMqttClientInternal {
     };
 
     client.onConnected = () {
-      _listenerManager?.notifyConnectComplete(false, connectionOptions?.serverUri);
+      _listenerManager?.notifyConnectComplete(
+          false, connectionOptions?.serverUri);
     };
 
     client.onAutoReconnected = () {
-      _listenerManager?.notifyConnectComplete(true, connectionOptions?.serverUri);
+      _listenerManager?.notifyConnectComplete(
+          true, connectionOptions?.serverUri);
     };
 
     client.onSubscribed = (String topic) {
@@ -199,7 +201,9 @@ class DartMqttClientInternal {
       completer?.complete(
         Success(
           totalTimeMillis: 0,
-          metadata: {'topics': [topic]},
+          metadata: {
+            'topics': [topic]
+          },
         ),
       );
     };
@@ -210,7 +214,9 @@ class DartMqttClientInternal {
         Failure(
           error: PulseMqttException('Subscribe failed for topic: $topic'),
           totalTimeMillis: 0,
-          metadata: {'topics': [topic]},
+          metadata: {
+            'topics': [topic]
+          },
         ),
       );
     };
@@ -221,7 +227,9 @@ class DartMqttClientInternal {
       completer?.complete(
         Success(
           totalTimeMillis: 0,
-          metadata: {'topics': [topic]},
+          metadata: {
+            'topics': [topic]
+          },
         ),
       );
     };
@@ -235,7 +243,8 @@ class DartMqttClientInternal {
           recMess.payload.message,
         );
 
-        final TopicMessage deserialized = _messageTypeManager.deserializeMessage(
+        final TopicMessage deserialized =
+            _messageTypeManager.deserializeMessage(
           topic,
           payloadString,
         );

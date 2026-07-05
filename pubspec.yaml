@@ -1,6 +1,6 @@
 name: pulse_mqtt
-description: A robust, production-ready Flutter MQTT client library, a pure-Dart port of Zomato's pulse-droid. Provides a command-based architecture, retry policies, health monitoring, and automatic reconnection.
-version: 1.0.0
+description: Production-ready Flutter MQTT client with command-based API, retry policies, health monitoring, and auto-reconnect. Dart port of Zomato pulse-droid.
+version: 1.0.1
 homepage: https://github.com/Arnoldaditya17/pulse-mqtt-livetracking
 repository: https://github.com/Arnoldaditya17/pulse-mqtt-livetracking
 issue_tracker: https://github.com/Arnoldaditya17/pulse-mqtt-livetracking/issues

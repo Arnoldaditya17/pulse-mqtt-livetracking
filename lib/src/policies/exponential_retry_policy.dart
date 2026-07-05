@@ -23,9 +23,10 @@ class ExponentialRetryPolicy extends RetryPolicy {
 
   @override
   int getDelayMillis(int attempt) {
-    final exponentialDelay =
-        (baseDelayMillis * math.pow(2.0, attempt)).toInt();
-    return exponentialDelay > maxDelayMillis ? maxDelayMillis : exponentialDelay;
+    final exponentialDelay = (baseDelayMillis * math.pow(2.0, attempt)).toInt();
+    return exponentialDelay > maxDelayMillis
+        ? maxDelayMillis
+        : exponentialDelay;
   }
 
   @override

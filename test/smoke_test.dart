@@ -33,12 +33,14 @@ void main() {
 
     // Validation catches a bad URI.
     final bad = ConnectCommand(
-      connectionOptions: const ConnectionOptions(serverUri: 'http://x', clientId: 'y'),
+      connectionOptions:
+          const ConnectionOptions(serverUri: 'http://x', clientId: 'y'),
     );
     expect(bad.validate().isInvalid, true);
 
     // Retry policy delays.
-    final exp = RetryPolicy.exponential(baseDelayMillis: 1000, maxDelayMillis: 60000);
+    final exp =
+        RetryPolicy.exponential(baseDelayMillis: 1000, maxDelayMillis: 60000);
     expect(exp.getDelayMillis(1), 2000);
     expect(exp.getDelayMillis(2), 4000);
     expect(RetryPolicy.none().shouldRetry(0), false);

@@ -22,7 +22,8 @@ class MqttTopicValidator {
         return Invalid("Topic '$topic' exceeds maximum length");
       }
       if (_invalidPublishChars.any(topic.contains)) {
-        return Invalid("Topic '$topic' contains invalid characters for publish");
+        return Invalid(
+            "Topic '$topic' contains invalid characters for publish");
       }
       if (topic.startsWith(r'$')) {
         return Invalid("Topic '$topic': System topics not allowed");

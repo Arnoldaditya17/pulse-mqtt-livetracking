@@ -56,7 +56,8 @@ class HomePage extends StatefulWidget {
 class _HomePageState extends State<HomePage> with MqttUpdatesListener {
   final _kit = PulseMqttKit();
 
-  final _serverUri = TextEditingController(text: 'tcp://broker.hivemq.com:1883');
+  final _serverUri =
+      TextEditingController(text: 'tcp://broker.hivemq.com:1883');
   final _clientId = TextEditingController(text: 'pulse-flutter-demo');
   final _username = TextEditingController();
   final _password = TextEditingController();
@@ -144,7 +145,8 @@ class _HomePageState extends State<HomePage> with MqttUpdatesListener {
 
   @override
   void onCommandSuccess(MqttCommand command, Success result) {
-    setState(() => _status = 'Status: Success of command type: ${command.type}');
+    setState(
+        () => _status = 'Status: Success of command type: ${command.type}');
   }
 
   @override
@@ -209,7 +211,8 @@ class _HomePageState extends State<HomePage> with MqttUpdatesListener {
       child: TextField(
         controller: c,
         obscureText: obscure,
-        decoration: InputDecoration(labelText: label, border: const OutlineInputBorder()),
+        decoration: InputDecoration(
+            labelText: label, border: const OutlineInputBorder()),
       ),
     );
   }

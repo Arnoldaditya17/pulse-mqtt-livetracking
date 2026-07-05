@@ -32,8 +32,7 @@ class ZNetworkObserver {
 
   /// Starts observing network connectivity changes.
   void startObserving() {
-    _subscription =
-        _connectivity.onConnectivityChanged.listen((results) {
+    _subscription = _connectivity.onConnectivityChanged.listen((results) {
       _checkStatusAndNotifyIfNeeded(results);
     });
   }
