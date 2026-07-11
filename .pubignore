@@ -1,0 +1,30 @@
+# When .pubignore exists it replaces .gitignore for `dart pub publish`.
+# Keep both in sync for ignore rules, plus package-specific exclusions.
+
+# Dart / Flutter
+.dart_tool/
+.packages
+build/
+.flutter-plugins
+.flutter-plugins-dependencies
+.pub-cache/
+.pub/
+pubspec.lock
+
+# IDE
+.idea/
+.vscode/
+*.iml
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Coverage
+coverage/
+lcov.info
+
+# Demo video stays on GitHub only (keeps pub.dev archive small).
+example/media/

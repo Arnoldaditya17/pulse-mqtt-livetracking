@@ -10,6 +10,13 @@ This is the MQTT engine used for live-tracking-style workloads (rider/order
 location streams, live updates), now usable directly from Flutter with no native
 code.
 
+### Live tracking demo
+
+https://github.com/Arnoldaditya17/pulse-mqtt-livetracking/raw/main/example/media/live-tracking-demo.mp4
+
+[Watch the demo](example/media/live-tracking-demo.mp4) ·
+[Full guide](example/LIVE_TRACKING.md)
+
 ---
 
 ## Getting started
@@ -20,7 +27,7 @@ Add `pulse_mqtt` from [pub.dev](https://pub.dev/packages/pulse_mqtt):
 
 ```yaml
 dependencies:
-  pulse_mqtt: ^1.0.0
+  pulse_mqtt: ^1.0.2
 ```
 
 Or from GitHub:
@@ -63,47 +70,139 @@ permissions:
 import 'package:pulse_mqtt/pulse_mqtt.dart';
 ```
 
-### Quick start (connect → subscribe → publish)
+### Complete example (connect → subscribe → receive → publish)
 
 ```dart
-final kit = PulseMqttKit();
-kit.initialize(MyMqttBridge());
-kit.addListener(MyListener());
+import 'package:pulse_mqtt/pulse_mqtt.dart';
 
-// 1. Connect
-kit.submitCommand(
-  ConnectCommand(
-    connectionOptions: ConnectionOptions(
+/// App-specific bridge (logger, health, network config).
+class MyMqttBridge implements PulseMqttKitBridge {
+  @override
+  Logger? getLogger() => null;
+
+  @override
+  bool get enableJsonDeserialization => true;
+
+  @override
+  HealthMonitoringConfig? getHealthMonitoringConfig() => null;
+
+  @override
+  NetworkMonitoringConfig getNetworkConfig() =>
+      const NetworkMonitoringConfig(enabled: true);
+}
+
+/// Receives command results and incoming MQTT messages.
+class MyListener with MqttUpdatesListener {
+  @override
+  void onCommandSuccess(MqttCommand command, Success result) {
+    print('OK: ${command.type}');
+  }
+
+  @override
+  void onCommandFailure(MqttCommand command, Failure result) {
+    print('FAIL: ${command.type} → ${result.error}');
+  }
+
+  @override
+  void onMqttMessageReceived(
+    String? topic,
+    String? payload, [
+    TopicMessage? topicMessage,
+  ]) {
+    print('MSG on $topic: $payload');
+  }
+
+  @override
+  void onMqttConnectionLost(Object? cause) {
+    print('Connection lost: $cause');
+  }
+}
+
+Future<void> startMqtt() async {
+  final kit = PulseMqttKit();
+  kit.initialize(MyMqttBridge());
+  kit.addListener(MyListener());
+
+  // 1. Connect (public HiveMQ demo broker — no auth)
+  final connect = ConnectCommand(
+    connectionOptions: const ConnectionOptions(
       serverUri: 'tcp://broker.hivemq.com:1883',
       clientId: 'pulse-flutter-demo',
       automaticReconnect: true,
+      keepAliveIntervalSeconds: 60,
+      connectionTimeoutSeconds: 30,
     ),
-    retryPolicy: RetryPolicy.exponential(maxRetries: 3, baseDelayMillis: 2000),
-  ),
-);
+    retryPolicy: RetryPolicy.exponential(
+      maxRetries: 3,
+      baseDelayMillis: 2000,
+      excludedExceptionCodes: {
+        MqttExceptionCode.reasonCodeNotAuthorized,
+        MqttExceptionCode.connectAlreadyInProgress,
+      },
+    ),
+  );
+  kit.submitCommand(connect);
 
-// 2. Subscribe (runs after connect via a dependency)
-kit.submitCommand(
-  SubscribeCommand(
-    topicConfigs: {
-      'pulse/demo/location': TopicTypeConfig<String>(qosLevel: QOSLevel.qos0),
-    },
-  ),
-);
+  // 2. Subscribe — runs only after connect succeeds
+  const topic = 'pulse/demo/location';
+  kit.submitCommand(
+    SubscribeCommand(
+      topicConfigs: {
+        topic: TopicTypeConfig<String>(qosLevel: QOSLevel.qos0),
+      },
+      dependencies: [connect],
+    ),
+  );
 
-// 3. Publish
-kit.submitCommand(
-  PublishCommand(
-    message: ZMqttMessage(topic: 'pulse/demo/location', payload: 'hi'),
-    qos: QOSLevel.qos0,
-  ),
-);
+  // 3. Publish a test message (also waits for connect)
+  kit.submitCommand(
+    PublishCommand(
+      message: ZMqttMessage(topic: topic, payload: 'hello from pulse_mqtt'),
+      qos: QOSLevel.qos0,
+      dependencies: [connect],
+    ),
+  );
 
-// 4. Clean up when done
+  // Incoming messages arrive in MyListener.onMqttMessageReceived
+  // ...
+
+  // 4. Clean up when the app is done
+  // await kit.shutDown();
+}
+```
+
+#### HiveMQ Cloud / TLS (ssl://)
+
+```dart
+final connect = ConnectCommand(
+  connectionOptions: ConnectionOptions(
+    serverUri: 'ssl://xxxxxxxx.s1.eu.hivemq.cloud:8883',
+    clientId: 'customer-app-1',
+    username: 'your-username',
+    password: 'your-password',
+    automaticReconnect: true,
+  ),
+  retryPolicy: RetryPolicy.exponential(maxRetries: 3, baseDelayMillis: 2000),
+);
+```
+
+#### Disconnect
+
+```dart
+kit.submitCommand(DisconnectCommand());
+// or fully tear down:
 await kit.shutDown();
 ```
 
-The full runnable version is in [`example/lib/main.dart`](example/lib/main.dart).
+Run the interactive UI demo:
+
+```bash
+cd example && flutter run
+```
+
+- UI demo: [`example/lib/main.dart`](example/lib/main.dart)
+- **Live driver tracking** (publisher + subscriber + map glide, HiveMQ Cloud):
+  [`example/LIVE_TRACKING.md`](example/LIVE_TRACKING.md)
 
 ---
 

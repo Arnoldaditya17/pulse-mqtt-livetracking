@@ -91,6 +91,10 @@ class DartMqttClientInternal {
       final status = await _client!.connect(options.username, options.password);
       _connecting = false;
       if (status?.state == MqttConnectionState.connected) {
+        // `client.updates` is backed by mqtt_client's subscriptionsManager,
+        // which only exists once connect() has run — attaching the listener
+        // any earlier binds to null and incoming messages are silently lost.
+        _attachUpdatesListener(_client!);
         if (!completer.isCompleted) {
           completer.complete(
             Success(
@@ -192,6 +196,8 @@ class DartMqttClientInternal {
     };
 
     client.onAutoReconnected = () {
+      // Re-attach in case mqtt_client rebuilt subscriptionsManager / updates.
+      _attachUpdatesListener(client);
       _listenerManager?.notifyConnectComplete(
           true, connectionOptions?.serverUri);
     };
@@ -234,6 +240,16 @@ class DartMqttClientInternal {
       );
     };
 
+    client.pongCallback = () {
+      _listenerManager?.notifyDeliveryComplete('pong');
+    };
+  }
+
+  /// Attaches the incoming-message listener. Must run after a successful
+  /// connect: `client.updates` is null until then. Cancels any previous
+  /// subscription so repeated connects don't double-deliver.
+  void _attachUpdatesListener(MqttServerClient client) {
+    _updatesSub?.cancel();
     _updatesSub =
         client.updates?.listen((List<MqttReceivedMessage<MqttMessage>> events) {
       for (final event in events) {
@@ -256,10 +272,6 @@ class DartMqttClientInternal {
         );
       }
     });
-
-    client.pongCallback = () {
-      _listenerManager?.notifyDeliveryComplete('pong');
-    };
   }
 
   /// Disconnects from the MQTT broker.
