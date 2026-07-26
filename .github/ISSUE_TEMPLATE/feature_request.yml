@@ -1,0 +1,55 @@
+name: Feature request
+description: Suggest an enhancement aligned with pulse-droid / Flutter MQTT use cases
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Feature requests help us prioritize.
+
+        **Want to implement it?** Comment *"I would like to work on this. Please assign it to me."*
+        and wait until a maintainer assigns you before opening a PR.
+        See [CONTRIBUTING.md](../../blob/main/CONTRIBUTING.md).
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or use case
+      description: What problem does this solve? Who benefits?
+      placeholder: Live-tracking apps need to batch location publishes when offline...
+    validations:
+      required: true
+
+  - type: textarea
+    id: solution
+    attributes:
+      label: Proposed solution
+      description: API sketch, behavior, or link to pulse-droid equivalent if applicable.
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      placeholder: Work around with PublishCommand dependencies...
+
+  - type: dropdown
+    id: breaking
+    attributes:
+      label: Would this change existing public API?
+      options:
+        - "No"
+        - "Yes — breaking change"
+        - "Unsure"
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: volunteer
+    attributes:
+      label: I want to work on this
+      options:
+        - label: I would like to work on this — please assign me after the issue is accepted (do not open a PR until assigned)
+          required: false

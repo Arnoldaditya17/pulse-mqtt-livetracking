@@ -405,6 +405,22 @@ subscribe → publish demo.
 
 ---
 
+## Contributing
+
+Contributions are welcome — bug fixes, docs, tests, and features that stay aligned
+with [pulse-droid](https://github.com/Zomato/pulse-droid).
+
+**Issue first, then assignment, then code:**
+
+1. Open an [issue](https://github.com/Arnoldaditya17/pulse-mqtt-livetracking/issues) (or comment on an existing one).
+2. Ask to work on it — a maintainer will **assign the ticket to you** when you may start.
+3. Only after assignment: implement, run `flutter analyze` and `flutter test`, and open a PR against `main`.
+
+Full details, merge checklist, and templates: **[CONTRIBUTING.md](CONTRIBUTING.md)** ·
+[CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)
+
+---
+
 ## Credits
 
 This package is a Flutter/Dart port of **[pulse-droid](https://github.com/Zomato/pulse-droid)**,

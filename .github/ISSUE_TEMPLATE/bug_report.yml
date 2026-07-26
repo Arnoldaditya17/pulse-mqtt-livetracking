@@ -1,0 +1,74 @@
+name: Bug report
+description: Report incorrect behavior, crashes, or regressions
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report a bug. Please fill in as much detail as you can.
+
+        **Want to fix it?** Comment *"I would like to work on this. Please assign it to me."*
+        and wait until a maintainer assigns you before opening a PR.
+        See [CONTRIBUTING.md](../../blob/main/CONTRIBUTING.md).
+
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: A clear description of the bug.
+      placeholder: Incoming MQTT messages are not delivered after auto-reconnect...
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+      placeholder: onMqttMessageReceived should fire for messages after reconnect.
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      description: Minimal code or commands if possible.
+      placeholder: |
+        1. Connect with automaticReconnect: true
+        2. Subscribe to topic X
+        3. Kill network and restore
+        4. Publish to topic X
+      render: dart
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: pulse_mqtt version
+      placeholder: "1.0.2 (from pub.dev or git SHA)"
+    validations:
+      required: true
+
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      placeholder: "Flutter 3.24 / Dart 3.5 / Android 14 / iOS 17"
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs or stack traces
+      render: shell
+
+  - type: checkboxes
+    id: volunteer
+    attributes:
+      label: I want to work on this
+      options:
+        - label: I would like to work on this — please assign me after the issue is accepted (do not open a PR until assigned)
+          required: false

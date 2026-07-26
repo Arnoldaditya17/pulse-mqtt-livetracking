@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Contributing guide (issue → assignment → PR)
+    url: https://github.com/Arnoldaditya17/pulse-mqtt-livetracking/blob/main/CONTRIBUTING.md
+    about: Open an issue first; maintainers assign the ticket before you code
+  - name: Live tracking example
+    url: https://github.com/Arnoldaditya17/pulse-mqtt-livetracking/blob/main/example/LIVE_TRACKING.md
+    about: End-to-end publisher + subscriber demo with HiveMQ Cloud
