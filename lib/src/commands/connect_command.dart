@@ -41,13 +41,12 @@ class ConnectCommand extends MqttCommand {
   ConnectCommand({
     required this.connectionOptions,
     RetryPolicy? retryPolicy,
-    int commandTimeoutMillis = 120000,
+    super.commandTimeoutMillis = 120000,
     super.dependencies,
     this.userContext,
   }) : super(
           type: CommandType.connect,
           retryPolicy: retryPolicy ?? RetryPolicy.none(),
-          commandTimeoutMillis: commandTimeoutMillis,
         );
 
   /// Configuration for the MQTT connection.

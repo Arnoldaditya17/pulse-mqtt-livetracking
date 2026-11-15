@@ -41,14 +41,12 @@ class PublishCommand extends MqttCommand {
     required this.message,
     required this.qos,
     this.userContext,
-    int commandTimeoutMillis = 60000,
+    super.commandTimeoutMillis = 60000,
     RetryPolicy? retryPolicy,
-    List<MqttCommand> dependencies = const [],
+    super.dependencies,
   }) : super(
           type: CommandType.publish,
           retryPolicy: retryPolicy ?? RetryPolicy.none(),
-          commandTimeoutMillis: commandTimeoutMillis,
-          dependencies: dependencies,
         );
 
   /// The message to publish, containing topic and payload.

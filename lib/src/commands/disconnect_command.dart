@@ -22,15 +22,13 @@ import 'mqtt_command.dart';
 class DisconnectCommand extends MqttCommand {
   DisconnectCommand({
     RetryPolicy? retryPolicy,
-    int commandTimeoutMillis = 60000,
+    super.commandTimeoutMillis = 60000,
     this.quiesceTimeout = 0,
     this.userContext,
-    List<MqttCommand> dependencies = const [],
+    super.dependencies,
   }) : super(
           type: CommandType.disconnect,
           retryPolicy: retryPolicy ?? RetryPolicy.none(),
-          commandTimeoutMillis: commandTimeoutMillis,
-          dependencies: dependencies,
         );
 
   /// Time in milliseconds to wait for pending operations before disconnecting.

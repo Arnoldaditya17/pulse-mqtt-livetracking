@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.3
+
+- Fix `unawaited_return_in_try_block` in command retry handling so errors from
+  result handlers are caught consistently.
+- Use super parameters in command constructors.
+
 ## 1.0.2
 
 - Fix incoming messages never delivered: attach `client.updates` listener

@@ -39,14 +39,12 @@ class SubscribeCommand extends MqttCommand {
   SubscribeCommand({
     required this.topicConfigs,
     RetryPolicy? retryPolicy,
-    int commandTimeoutMillis = 60000,
-    List<MqttCommand> dependencies = const [],
+    super.commandTimeoutMillis = 60000,
+    super.dependencies,
     this.userContext,
   }) : super(
           type: CommandType.subscribe,
           retryPolicy: retryPolicy ?? RetryPolicy.none(),
-          commandTimeoutMillis: commandTimeoutMillis,
-          dependencies: dependencies,
         );
 
   /// Map of topic filters to their type configurations.

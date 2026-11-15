@@ -188,11 +188,11 @@ class MqttCommandHandler {
 
       switch (base) {
         case Success():
-          return _handleSuccess(command, base, attempt);
+          return await _handleSuccess(command, base, attempt);
         case Ignored():
           return _updateCommandResultWithTimeTaken(command, base, attempt);
         case Failure():
-          return _handleFailure(command, base, attempt);
+          return await _handleFailure(command, base, attempt);
         case None():
           return base;
       }

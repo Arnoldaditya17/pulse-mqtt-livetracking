@@ -25,15 +25,13 @@ class UnsubscribeCommand extends MqttCommand {
   UnsubscribeCommand({
     List<String>? topics,
     RetryPolicy? retryPolicy,
-    int commandTimeoutMillis = 60000,
-    List<MqttCommand> dependencies = const [],
+    super.commandTimeoutMillis = 60000,
+    super.dependencies,
     this.userContext,
   })  : topics = topics ?? [],
         super(
           type: CommandType.unsubscribe,
           retryPolicy: retryPolicy ?? RetryPolicy.none(),
-          commandTimeoutMillis: commandTimeoutMillis,
-          dependencies: dependencies,
         );
 
   /// Topic filters to unsubscribe from. Empty means unsubscribe from all.
